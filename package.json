@@ -1,0 +1,13 @@
+
+{
+  "name": "wfh-attendance-system",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev:employee": "pnpm --dir apps/employee-web dev",
+    "dev:hr": "pnpm --dir apps/hr-web dev",
+    "dev:employee-service": "pnpm --dir services/employee-service start:dev",
+    "dev:attendance-service": "pnpm --dir services/attendance-service start:dev",
+    "dev:audit-worker": "pnpm --dir services/audit-worker start:dev"
+  }
+}
