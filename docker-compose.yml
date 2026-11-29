@@ -91,13 +91,14 @@ services:
     build:
       <<: *build
       target: audit-worker
+    env_file:
+      - ./services/audit-worker/.env
     environment:
       DATABASE_URL: postgresql://wfh_user:wfh_password@postgres:5432/audit_db?schema=public
       RABBITMQ_URL: amqp://wfh_user:wfh_password@rabbitmq:5672
       JWT_SECRET: local-development-secret-change-this
       PORT: "3003"
       WATCHPACK_POLLING: "true"
-      GOOGLE_APPLICATION_CREDENTIALS: /run/secrets/firebase-admin.json
     ports:
       - "3003:3003"
     depends_on:
@@ -109,11 +110,6 @@ services:
       - ./services/audit-worker/src:/workspace/services/audit-worker/src
       - ./services/audit-worker/prisma:/workspace/services/audit-worker/prisma
       - ./services/audit-worker/prisma.config.ts:/workspace/services/audit-worker/prisma.config.ts:ro
-      - type: bind
-        source: ${FIREBASE_SERVICE_ACCOUNT_FILE:-./wfh-attendance-system-197d9-firebase-adminsdk-fbsvc-8a62575aa6.json}
-        target: /run/secrets/firebase-admin.json
-        read_only: true
-
   employee-web:
     <<: *app
     build:

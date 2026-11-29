@@ -1,5 +1,5 @@
 import { getToken, onMessage } from 'firebase/messaging';
-import { getFirebaseMessaging } from '../lib/firebase';
+import { firebaseConfig, getFirebaseMessaging } from '../lib/firebase';
 
 const VAPID_KEY = import.meta.env.VITE_FIREBASE_VAPID_KEY;
 
@@ -16,8 +16,14 @@ export async function registerPushNotification() {
     throw new Error('Notification permission was not granted');
   }
 
-  const serviceWorkerRegistration =
-    await navigator.serviceWorker.register('/firebase-messaging-sw.js');
+  const serviceWorkerUrl = new URL(
+    '/firebase-messaging-sw.js',
+    window.location.origin,
+  );
+  serviceWorkerUrl.search = new URLSearchParams(firebaseConfig).toString();
+  const serviceWorkerRegistration = await navigator.serviceWorker.register(
+    serviceWorkerUrl.toString(),
+  );
 
   const token = await getToken(messaging, {
     vapidKey: VAPID_KEY,
